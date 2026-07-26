@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand: #1D4ED8;
+  --brand-dark: #1E3A8A;
+  --brand-soft: #DBEAFE;
+  --accent: #2563EB;
+  --teal: #0EA5E9;
+  --gold: #F59E0B;
+  --light: #FFFFFF;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Oswald', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--light);
+  color: var(--brand-dark);
+}
+
+h1, h2, h3 {
+  font-weight: 700;
+}
+
+h1,
+.heading-36 {
+  font-size: 36px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: var(--brand);
+  color: var(--light);
+}
+
+@keyframes slideReviews {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal-up {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  will-change: opacity, transform;
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 {
+  transition-delay: 0.05s;
+}
+
+.reveal-delay-2 {
+  transition-delay: 0.15s;
+}
+
+.reveal-delay-3 {
+  transition-delay: 0.25s;
+}
+
+.reveal-delay-4 {
+  transition-delay: 0.35s;
+}
+
+.reveal-delay-5 {
+  transition-delay: 0.45s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-up,
+  .reveal-delay-1,
+  .reveal-delay-2,
+  .reveal-delay-3,
+  .reveal-delay-4,
+  .reveal-delay-5 {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
